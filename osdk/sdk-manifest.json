@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.kotoba-lang-homebrew-kotoba-v1",
+  "ontologyApiName": "kotobaLangHomebrewKotoba",
+  "ontologySha256": "09da11b5c8f4e151b914b57713aa0a6165969ebb6181faabbc9e675306c2ebf7",
+  "ontologyMetadataSha256": "347fa760e52077fb6b20b0e3ed6379ddaceb439b83293b7da7e6fc5af71e5a55",
+  "sdkTreeSha256": "469c22a9bb7ed02ea5929ad6118439e254a777e1b4055d444750a501b53c63e1",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8cff250ce033a0e0b55c672167d605b95af00c6f56be22e86aaa73fabb1eecae"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fb6661480f82cbd9fa71616147c3be01d9aa32a1e5cac3908ae9a58d3b43c9dd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "78d30f2f3853e4718465fe80f5ec1836ffad372247841e1f43d54ef7bf467c0e"
+    },
+    {
+      "path": "sdk/ontology/actions/deriveDidKey.ts",
+      "sha256": "cf053688d1dd4893147ada64309c46984e5c26dbf7608e516702a6c5ae18796f"
+    },
+    {
+      "path": "sdk/ontology/actions/publishBottle.ts",
+      "sha256": "ac13801bf7d978d5fb1e158f806613effc72dc816f31694259bea27e4669ef9b"
+    },
+    {
+      "path": "sdk/ontology/actions/updateFormulaVersion.ts",
+      "sha256": "8425bdf653518315e89f3c5e506b9f63b15bc0098a3bc394dbd0450d106fe948"
+    },
+    {
+      "path": "sdk/ontology/actions/validateCliContract.ts",
+      "sha256": "72f92e4d8d33ce06427f9049cd2c13931ad9a601f78113c7297871f9cd0280df"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyTapTrust.ts",
+      "sha256": "bc7955cd7b2d2052a8142c8d8f559679380fa26d0b2b4f934b21687c8fbdc3fd"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a6aa7d20a61518a6be1766f68d4fde75d454402bcda31942a656104cbc6dfbbc"
+    },
+    {
+      "path": "sdk/ontology/objects/BottleArtifact.ts",
+      "sha256": "5df874f129982958937fa49508948dcd424c0d890bf49b15a80a0528b87736bf"
+    },
+    {
+      "path": "sdk/ontology/objects/CliContract.ts",
+      "sha256": "3caed12ae3957c2c2c9b29c86b39f2d1ea95efeba34e9bad4e1df536cafdb2d6"
+    },
+    {
+      "path": "sdk/ontology/objects/DidDerivation.ts",
+      "sha256": "4377616474b064c5628de28d8955fa9a99ddb0a5f02c7ce7f1d54e53e8878cc6"
+    },
+    {
+      "path": "sdk/ontology/objects/FormulaDefinition.ts",
+      "sha256": "2e10619c3e06e67037734bdbc8357b046e8a2a7bc5d51197f528c55991d3323f"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "6e015e8ac7612aa2cbd110be6745073c338867e26c710dedd0f14444a3934ec3"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "f4ad28836d6a5f220e01df729427c2fd88fa8a6b85c2edebfd702b024ae0212b"
+    },
+    {
+      "path": "sdk/ontology/objects/TapRepository.ts",
+      "sha256": "a13bed2739776ed150f2e1cf6019357d337873718fe37d4a229182c5772ec736"
+    },
+    {
+      "path": "sdk/ontology/objects/TrustVerification.ts",
+      "sha256": "19f61761e58f96726fca091a9bda35722036bac900ca157a30638bf620559afe"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

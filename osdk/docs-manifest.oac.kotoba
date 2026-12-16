@@ -1,0 +1,18 @@
+; Markdown Documentation OaC Manifest for kotoba-lang/homebrew-kotoba
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology kotoba.lang.kotobatapdistribution.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "kotoba-lang/homebrew-kotoba")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 1)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1129)
+    (:md/sha256 "a440c87310863515640954a8104892cc9e78914e6026abc198b91370f595174a"))
+
+)
