@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for kotoba-lang/homebrew-kotoba
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology kotoba.lang.kotobatapdistribution.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
+  (:authority "kotoba-lang/homebrew-kotoba")
+  (:iri-base "https://itonami.cloud/ns/kotoba-tap-distribution#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :kotoba-tap-distribution/FormulaDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-tap-distribution/formulaId)
+    (:required [:kotoba-tap-distribution/formulaId :kotoba-tap-distribution/formulaPath :kotoba-tap-distribution/version :kotoba-tap-distribution/licenseType :kotoba-tap-distribution/isBottleEnabled :kotoba-tap-distribution/lastUpdated :kotoba-tap-distribution/tapId])
+    (:invariant "The kotoba runtime must not permit unbounded I/O, network access, or filesystem mutation beyond declared capabilities.")
+    (:meaning "Execution environment guarantee"))
+
+  (class :kotoba-tap-distribution/TapRepository
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-tap-distribution/tapId)
+    (:required [:kotoba-tap-distribution/tapId :kotoba-tap-distribution/fullName :kotoba-tap-distribution/isTrusted :kotoba-tap-distribution/starCount])
+    (:invariant "Every compiled artifact must be valid WebAssembly or restricted ESM with no host-platform dependencies.")
+    (:meaning "Compilation output constraint"))
+
+  (class :kotoba-tap-distribution/BottleArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-tap-distribution/bottleId)
+    (:required [:kotoba-tap-distribution/bottleId :kotoba-tap-distribution/platform :kotoba-tap-distribution/version :kotoba-tap-distribution/sha256 :kotoba-tap-distribution/isPublished :kotoba-tap-distribution/buildTimestamp :kotoba-tap-distribution/formulaId])
+    (:invariant "No formula may be loaded from a tap that has not been explicitly trusted via 'brew trust' under Homebrew 6+.")
+    (:meaning "Security boundary for formula loading"))
+
+  (class :kotoba-tap-distribution/TrustVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-tap-distribution/trustId)
+    (:required [:kotoba-tap-distribution/trustId :kotoba-tap-distribution/tapId :kotoba-tap-distribution/verifiedBy :kotoba-tap-distribution/verifiedAt :kotoba-tap-distribution/isRevoked])
+    (:invariant "A did:key:z… identifier must be deterministically derivable from exactly one 32-byte hex seed with no external entropy.")
+    (:meaning "Identity derivation primitive"))
+
+  (class :kotoba-tap-distribution/CliContract
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-tap-distribution/contractId)
+    (:required [:kotoba-tap-distribution/contractId :kotoba-tap-distribution/contractKind :kotoba-tap-distribution/commandCount :kotoba-tap-distribution/isCompliant :kotoba-tap-distribution/lastValidated :kotoba-tap-distribution/formulaId])
+    (:invariant "The CLI command surface declared in lang/cli.edn must remain backward-compatible across minor versions.")
+    (:meaning "CLI interface stability guarantee"))
+
+  (class :kotoba-tap-distribution/DidDerivation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-tap-distribution/derivationId)
+    (:required [:kotoba-tap-distribution/derivationId :kotoba-tap-distribution/seedHex :kotoba-tap-distribution/derivedDid :kotoba-tap-distribution/derivedAt :kotoba-tap-distribution/contractId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a Decentralized Identifier derivation from a 32-byte hex seed using kotoba's did-derive command."))
+
+  (relation :kotoba-tap-distribution/tapContainsFormula
+    (:from :kotoba-tap-distribution/TapRepository)
+    (:to :kotoba-tap-distribution/FormulaDefinition)
+    (:foreign-key :kotoba-tap-distribution/tapId))
+
+  (relation :kotoba-tap-distribution/formulaProducesBottle
+    (:from :kotoba-tap-distribution/FormulaDefinition)
+    (:to :kotoba-tap-distribution/BottleArtifact)
+    (:foreign-key :kotoba-tap-distribution/formulaId))
+
+  (relation :kotoba-tap-distribution/tapRequiresTrust
+    (:from :kotoba-tap-distribution/TapRepository)
+    (:to :kotoba-tap-distribution/TrustVerification)
+    (:foreign-key :kotoba-tap-distribution/tapId))
+
+  (relation :kotoba-tap-distribution/formulaValidatedByContract
+    (:from :kotoba-tap-distribution/FormulaDefinition)
+    (:to :kotoba-tap-distribution/CliContract)
+    (:foreign-key :kotoba-tap-distribution/formulaId))
+
+  (relation :kotoba-tap-distribution/contractEnablesDerivation
+    (:from :kotoba-tap-distribution/CliContract)
+    (:to :kotoba-tap-distribution/DidDerivation)
+    (:foreign-key :kotoba-tap-distribution/contractId))
+
+  (cross-relation :kotoba-tap-distribution/kotobaTapDistributionToRepositoryAnchor
+    (:from :kotoba-tap-distribution/FormulaDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kotoba-tap-distribution/repositoryAnchorId))
+
+  (cross-relation :kotoba-tap-distribution/kotobaTapDistributionToCanonicalParent
+    (:from :kotoba-tap-distribution/FormulaDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kotoba-tap-distribution/canonicalTargetId))
+
+  (action :kotoba-tap-distribution/publish-bottle
+    (:target :kotoba-tap-distribution/BottleArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a bottle artifact as published and trigger CI validation of its checksum against the formula definition."))
+
+  (action :kotoba-tap-distribution/verify-tap-trust
+    (:target :kotoba-tap-distribution/TrustVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new trust verification event for a tap, updating the tap's isTrusted status."))
+
+  (action :kotoba-tap-distribution/validate-cli-contract
+    (:target :kotoba-tap-distribution/CliContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run kotoba check --kind cli-contract --json and update compliance status and lastValidated timestamp."))
+
+  (action :kotoba-tap-distribution/derive-did-key
+    (:target :kotoba-tap-distribution/DidDerivation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute kotoba did-derive with a provided seed and record the resulting did:key identifier."))
+
+  (action :kotoba-tap-distribution/update-formula-version
+    (:target :kotoba-tap-distribution/FormulaDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Bump the formula version and invalidate associated bottle artifacts that no longer match."))
+
+)
