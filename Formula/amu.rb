@@ -1,16 +1,16 @@
 class Amu < Formula
   desc "Native compiler for Kotoba's Lisp machine in development (preview)"
   homepage "https://github.com/kotoba-lang/amu"
-  version "0.1.0-preview.4"
+  version "0.1.0-preview.5"
   license "Apache-2.0"
 
   if OS.mac?
-    url "https://github.com/kotoba-lang/amu/releases/download/v0.1.0-preview.4/amu-v0.1.0-preview.4-aarch64-macos.tar.gz"
-    sha256 "9ec4218b4b35c153b8e67c09f4865f6f8213e9c4cc9635c60d2a1a7818fa4009"
+    url "https://github.com/kotoba-lang/amu/releases/download/v0.1.0-preview.5/amu-v0.1.0-preview.5-aarch64-macos.tar.gz"
+    sha256 "e45246a3f7f2600a4b08f890179359155aec5c15cd8e9f3b115b093f5637dadd"
     depends_on arch: :arm64
   elsif OS.linux?
-    url "https://github.com/kotoba-lang/amu/releases/download/v0.1.0-preview.4/amu-v0.1.0-preview.4-x86_64-linux.tar.gz"
-    sha256 "7efebdb8e13d6463d8084341a96b55b95fa3bfc52739b10251754cd5c8d85f57"
+    url "https://github.com/kotoba-lang/amu/releases/download/v0.1.0-preview.5/amu-v0.1.0-preview.5-x86_64-linux.tar.gz"
+    sha256 "c9bdf3189d48914ec3889c5a30aee1bbd21c72096c7e14a2c9ce64ea9be55187"
     depends_on arch: :x86_64
   end
 
@@ -47,7 +47,7 @@ class Amu < Formula
       (defn main [] :i64 (+ 40 2))
     KOTOBA
 
-    assert_match "amu v0.1.0-preview.4 ", shell_output("#{bin}/amu --version")
+    assert_match "amu v0.1.0-preview.5 ", shell_output("#{bin}/amu --version")
     assert_equal "ok\n", shell_output("#{bin}/amu check #{testpath}/hello.kotoba")
     shell_output("#{bin}/amu compile #{testpath}/hello.kotoba -o #{testpath}/hello")
     assert_equal "42\n", shell_output("#{bin}/amu run #{testpath}/hello.kotoba")
